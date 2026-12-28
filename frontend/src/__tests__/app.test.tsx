@@ -36,7 +36,7 @@ describe('UI Components', () => {
     expect(screen.getByText('No items')).toBeInTheDocument();
   });
 
-  it('toggles light and dark Bento theme and persists preference', () => {
+  it('defaults to dark glass Bento theme and toggles light/dark with persistence', () => {
     localStorage.removeItem('alep_theme');
     document.documentElement.classList.remove('dark');
     render(
@@ -44,14 +44,16 @@ describe('UI Components', () => {
         <ThemeToggle showLabel />
       </ThemeProvider>
     );
-    const btn = screen.getByRole('button', { name: /switch to dark mode/i });
-    fireEvent.click(btn);
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(localStorage.getItem('alep_theme')).toBe('dark');
 
     const lightBtn = screen.getByRole('button', { name: /switch to light mode/i });
     fireEvent.click(lightBtn);
     expect(document.documentElement.classList.contains('dark')).toBe(false);
     expect(localStorage.getItem('alep_theme')).toBe('light');
+
+    const darkBtn = screen.getByRole('button', { name: /switch to dark mode/i });
+    fireEvent.click(darkBtn);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    expect(localStorage.getItem('alep_theme')).toBe('dark');
   });
 });

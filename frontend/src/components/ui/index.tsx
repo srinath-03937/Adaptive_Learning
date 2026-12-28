@@ -6,12 +6,12 @@ export const Badge: React.FC<{
   variant?: 'default' | 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
 }> = ({ children, variant = 'default' }) => {
   const styles: Record<string, string> = {
-    default: 'bg-slate-100 text-slate-700 dark:bg-[#1D2940] dark:text-[#D5DFF2]',
+    default: 'bg-slate-100 text-slate-700 dark:bg-[#18181D] dark:text-zinc-200',
     brand: 'bg-[#EAE4FF] text-[#4C3BBF] border border-[#6554D9]/20 dark:bg-violet-500/20 dark:text-violet-200 dark:border-violet-400/30',
     success: 'bg-[#DDF3E8] text-emerald-800 border border-emerald-500/20 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400/30',
     warning: 'bg-[#FFF1C7] text-amber-900 border border-amber-500/25 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-400/30',
     danger: 'bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-400/30',
-    neutral: 'bg-[#F2F0EC] text-[#626575] border border-slate-200 dark:bg-[#1D2940] dark:text-[#A8B4CA] dark:border-[rgba(180,195,230,0.16)]',
+    neutral: 'bg-[#F2F0EC] text-[#626575] border border-slate-200 dark:bg-[#18181D] dark:text-zinc-400 dark:border-white/10',
   };
   return (
     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${styles[variant]}`}>
@@ -76,7 +76,7 @@ export const ProgressBar: React.FC<{ value: number; colorClass?: string; showLab
   const clamped = Math.min(100, Math.max(0, value));
   return (
     <div className="w-full">
-      <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-[#1D2940] overflow-hidden">
+      <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-[#18181D] overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-300 ${colorClass}`}
           style={{ width: `${clamped}%` }}
@@ -93,11 +93,11 @@ export const PageHeader: React.FC<{
   actions?: React.ReactNode;
 }> = ({ title, subtitle, actions }) => (
   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-    <div>
-      <h1 className="text-2xl font-bold text-[#20212B] dark:text-[#F1F5FF] tracking-tight">{title}</h1>
+    <div className="min-w-0">
+      <h1 className="text-xl sm:text-2xl font-bold text-[#20212B] dark:text-[#F1F5FF] tracking-tight break-words">{title}</h1>
       {subtitle && <p className="text-sm text-[#626575] dark:text-[#A8B4CA] mt-1">{subtitle}</p>}
     </div>
-    {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
+    {actions && <div className="flex flex-wrap items-center gap-2 sm:shrink-0">{actions}</div>}
   </div>
 );
 

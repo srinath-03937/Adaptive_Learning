@@ -19,31 +19,38 @@
 
 html.dark {
   color-scheme: dark;
-  --bg-page: #0B1020;
-  --bg-surface: #151D30;
-  --bg-raised: #1D2940;
-  --text-primary: #F1F5FF;
-  --text-secondary: #A8B4CA;
-  --border-subtle: rgba(180, 195, 230, 0.16);
-  --accent-primary: #A78BFA;
-  --accent-primary-hover: #8B5CF6;
-  --bento-lavender: rgba(167, 139, 250, 0.12);
-  --bento-peach: rgba(251, 146, 60, 0.12);
-  --bento-mint: rgba(52, 211, 153, 0.12);
-  --bento-butter: rgba(250, 204, 21, 0.12);
+  --bg-page: #09090B;
+  --bg-surface: #121216;
+  --bg-raised: #18181D;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --accent-primary: #8B5CF6;
+  --accent-primary-hover: #7C3AED;
+  --bento-lavender: rgba(139, 92, 246, 0.10);
+  --bento-peach: rgba(251, 146, 60, 0.10);
+  --bento-mint: rgba(52, 211, 153, 0.10);
+  --bento-butter: rgba(250, 204, 21, 0.10);
 }
 
 @layer base {
+  html, body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--bg-page);
     color: var(--text-primary);
     @apply font-sans;
   }
 
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   html.dark body {
-    background-image:
-      radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.08), transparent 42%),
-      radial-gradient(circle at 88% 18%, rgba(103, 232, 249, 0.06), transparent 38%);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, transparent 32%);
     background-attachment: fixed;
   }
 
@@ -59,10 +66,10 @@ html.dark {
 }
 
 html.dark .card {
-  background-color: rgba(21, 29, 48, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  @apply shadow-midnight;
+  background-color: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 .card-interactive {
@@ -100,19 +107,23 @@ html.dark .bento-peach,
 html.dark .bento-mint,
 html.dark .bento-butter {
   border-color: var(--border-subtle);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-.input-field {
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  @apply w-full rounded-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 focus:border-[#6554D9] focus:outline-none focus:ring-2 focus:ring-brand-100 transition;
-}
+@layer components {
+  .input-field {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 focus:border-[#6554D9] focus:outline-none focus:ring-2 focus:ring-brand-100 transition;
+  }
 
-html.dark .input-field {
-  background-color: var(--bg-raised);
-  @apply focus:border-[#A78BFA] focus:ring-violet-500/20;
+  html.dark .input-field {
+    background-color: var(--bg-raised);
+    @apply focus:border-[#A78BFA] focus:ring-violet-500/20;
+  }
 }
 
 .btn-primary {
@@ -134,7 +145,7 @@ html.dark .btn-primary {
 
 html.dark .btn-secondary {
   background-color: var(--bg-raised);
-  @apply hover:bg-[#24324D] focus:ring-violet-400/30;
+  @apply hover:bg-[#222229] focus:ring-violet-400/30;
 }
 
 .btn-danger {
@@ -158,7 +169,8 @@ html.dark .bg-white {
 }
 html.dark .bg-slate-50,
 html.dark .bg-slate-50\/90,
-html.dark .bg-slate-50\/60 {
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-100 {
   background-color: var(--bg-raised);
 }
 html.dark .border-slate-200,

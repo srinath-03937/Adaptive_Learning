@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Brain,
   ClipboardCheck,
   FileText,
   GraduationCap,
   LayoutDashboard,
-  LogOut,
   Map,
   Menu,
   Settings,
@@ -73,12 +72,6 @@ const navGroups: NavGroup[] = [
       { label: 'Adaptive ML Insights', to: '/adaptive' },
     ],
   },
-  {
-    label: 'Settings',
-    to: '/profile',
-    icon: Settings,
-    matches: ['/profile'],
-  },
 ];
 
 function getInitials(name?: string): string {
@@ -92,15 +85,9 @@ function getInitials(name?: string): string {
 }
 
 export const AppLayout: React.FC = () => {
-  const { user, profile, logout } = useAuth();
-  const navigate = useNavigate();
+  const { user } = useAuth();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   const activeGroup = navGroups.find((g) =>
     g.matches.some((m) => location.pathname === m || location.pathname.startsWith(`${m}/`))
@@ -119,7 +106,7 @@ export const AppLayout: React.FC = () => {
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-64 flex flex-col border-r transition-transform duration-200 lg:static lg:translate-x-0
         bg-white border-slate-200/80 text-[#20212B]
-        dark:bg-[#0E1528]/95 dark:border-[rgba(180,195,230,0.14)] dark:text-[#F1F5FF] ${
+        dark:bg-[#0D0D10]/90 dark:backdrop-blur-xl dark:border-white/10 dark:text-[#FAFAFA] ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -134,7 +121,6 @@ export const AppLayout: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-1">
-            <ThemeToggle className="hidden lg:inline-flex px-2 py-1.5" />
             <button
               className="lg:hidden p-1.5 text-[#626575] dark:text-[#A8B4CA]"
               onClick={() => setSidebarOpen(false)}
@@ -157,8 +143,8 @@ export const AppLayout: React.FC = () => {
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   isGroupActive
-                    ? 'bg-[#EAE4FF] text-[#4C3BBF] dark:bg-violet-500/20 dark:text-[#F1F5FF] dark:border dark:border-violet-400/30'
-                    : 'text-[#626575] hover:bg-[#F2F0EC] hover:text-[#20212B] dark:text-[#A8B4CA] dark:hover:bg-[#1D2940] dark:hover:text-[#F1F5FF]'
+                    ? 'bg-[#EAE4FF] text-[#4C3BBF] dark:bg-violet-500/20 dark:text-[#FAFAFA] dark:border dark:border-violet-400/30'
+                    : 'text-[#626575] hover:bg-[#F2F0EC] hover:text-[#20212B] dark:text-zinc-400 dark:hover:bg-[#18181D] dark:hover:text-[#FAFAFA]'
                 }`}
               >
                 <Icon className={`h-4 w-4 shrink-0 ${isGroupActive ? 'text-[#6554D9] dark:text-[#A78BFA]' : ''}`} />
@@ -168,48 +154,61 @@ export const AppLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="p-3 border-t border-slate-200/80 dark:border-[rgba(180,195,230,0.12)]">
-          <div className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-2xl bg-[#F8F7F4] dark:bg-[#151D30] border border-slate-200/70 dark:border-[rgba(180,195,230,0.14)]">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="h-8 w-8 rounded-xl bg-[#EAE4FF] text-[#6554D9] dark:bg-violet-500/20 dark:text-violet-200 flex items-center justify-center text-xs font-bold shrink-0">
-                {getInitials(user?.full_name)}
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold truncate">{user?.full_name || 'Learner'}</p>
-                <p className="text-[11px] text-[#626575] dark:text-[#A8B4CA] truncate">
-                  {profile?.preferred_language || user?.preferred_language || 'English'}
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="p-1.5 rounded-lg text-[#626575] hover:bg-rose-50 hover:text-rose-600 dark:text-[#A8B4CA] dark:hover:bg-rose-500/20 dark:hover:text-rose-300 transition"
-              title="Log out"
-              aria-label="Log out"
+        <div className="p-3 border-t border-slate-200/80 dark:border-white/10">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <Link
+              to="/profile"
+              onClick={() => setSidebarOpen(false)}
+              className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition flex-1 ${
+                location.pathname === '/profile'
+                  ? 'bg-[#EAE4FF] text-[#4C3BBF] dark:bg-violet-500/20 dark:text-[#FAFAFA] dark:border dark:border-violet-400/30'
+                  : 'text-[#626575] hover:bg-[#F2F0EC] hover:text-[#20212B] dark:text-zinc-400 dark:hover:bg-[#18181D] dark:hover:text-[#FAFAFA]'
+              }`}
             >
-              <LogOut className="h-4 w-4" />
-            </button>
+              <Settings className="h-4 w-4 shrink-0" />
+              <span>Settings</span>
+            </Link>
+            <ThemeToggle className="px-2.5 py-2" />
           </div>
         </div>
       </aside>
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="lg:hidden h-14 bg-white/90 dark:bg-[#151D30]/90 backdrop-blur border-b border-slate-200/80 dark:border-[rgba(180,195,230,0.14)] px-4 flex items-center justify-between sticky top-0 z-20">
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="p-1.5 rounded-lg text-[#626575] dark:text-[#A8B4CA] hover:bg-[#F2F0EC] dark:hover:bg-[#1D2940]"
-            aria-label="Open menu"
+        <header className="h-14 sm:h-16 bg-white/90 dark:bg-[#0D0D10]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sticky top-0 z-20">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden p-1.5 rounded-lg text-[#626575] dark:text-zinc-400 hover:bg-[#F2F0EC] dark:hover:bg-[#18181D]"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <span className="lg:hidden font-display font-bold text-sm truncate">AdaptLearn</span>
+          </div>
+
+          <Link
+            to="/profile"
+            className="flex items-center gap-2.5 min-w-0 px-2.5 py-1.5 rounded-2xl hover:bg-[#F2F0EC] dark:hover:bg-[#18181D] transition"
+            title="Profile & Settings"
           >
-            <Menu className="h-5 w-5" />
-          </button>
-          <span className="font-display font-bold text-sm">AdaptLearn</span>
-          <ThemeToggle className="px-2 py-1.5" />
+            <div className="h-8 w-8 rounded-xl bg-[#EAE4FF] text-[#6554D9] dark:bg-violet-500/20 dark:text-violet-200 flex items-center justify-center text-xs font-bold shrink-0">
+              {getInitials(user?.full_name)}
+            </div>
+            <div className="min-w-0 text-left">
+              <p className="text-xs font-semibold truncate max-w-[130px] sm:max-w-[220px]">
+                {user?.full_name || 'Learner'}
+              </p>
+              <p className="text-[11px] text-[#626575] dark:text-zinc-400 truncate max-w-[130px] sm:max-w-[220px]">
+                {user?.email || ''}
+              </p>
+            </div>
+          </Link>
         </header>
 
         {/* Contextual Sub-Navigation Bar */}
         {activeGroup?.subLinks && activeGroup.subLinks.length > 1 && (
-          <div className="bg-white/75 dark:bg-[#151D30]/75 backdrop-blur border-b border-slate-200/70 dark:border-[rgba(180,195,230,0.12)] px-4 sm:px-6 lg:px-8">
+          <div className="bg-white/75 dark:bg-[#0D0D10]/75 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto py-2.5">
               {activeGroup.subLinks.map((sub) => {
                 const subActive = location.pathname === sub.to;
@@ -219,8 +218,8 @@ export const AppLayout: React.FC = () => {
                     to={sub.to}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
                       subActive
-                        ? 'bg-[#EAE4FF] text-[#4C3BBF] border border-[#6554D9]/20 dark:bg-violet-500/20 dark:text-[#F1F5FF] dark:border-violet-400/30'
-                        : 'text-[#626575] hover:bg-[#F2F0EC] hover:text-[#20212B] dark:text-[#A8B4CA] dark:hover:bg-[#1D2940] dark:hover:text-[#F1F5FF]'
+                        ? 'bg-[#EAE4FF] text-[#4C3BBF] border border-[#6554D9]/20 dark:bg-violet-500/20 dark:text-[#FAFAFA] dark:border-violet-400/30'
+                        : 'text-[#626575] hover:bg-[#F2F0EC] hover:text-[#20212B] dark:text-zinc-400 dark:hover:bg-[#18181D] dark:hover:text-[#FAFAFA]'
                     }`}
                   >
                     {sub.label}

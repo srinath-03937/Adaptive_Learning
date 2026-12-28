@@ -25,11 +25,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [preference, setPreferenceState] = useState<ThemePreference>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === 'light' || stored === 'dark') return stored;
+      if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
     } catch {
       // ignore storage errors
     }
-    return 'system';
+    return 'dark';
   });
 
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
@@ -51,11 +51,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const setPreference = (pref: ThemePreference) => {
     setPreferenceState(pref);
     try {
-      if (pref === 'system') {
-        localStorage.removeItem(STORAGE_KEY);
-      } else {
-        localStorage.setItem(STORAGE_KEY, pref);
-      }
+      localStorage.setItem(STORAGE_KEY, pref);
     } catch {
       // ignore storage errors
     }
@@ -91,7 +87,7 @@ export const ThemeToggle: React.FC<{ className?: string; showLabel?: boolean }> 
       onClick={toggleTheme}
       className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 ${
         isDark
-          ? 'border-[rgba(180,195,230,0.2)] bg-[#1D2940] text-[#F1F5FF] hover:bg-[#253452] focus:ring-violet-400/40'
+          ? 'border-white/10 bg-[#18181D] text-[#FAFAFA] hover:bg-[#222229] focus:ring-violet-400/40'
           : 'border-slate-200 bg-white text-[#20212B] hover:bg-[#F2F0EC] focus:ring-brand-200'
       } ${className}`}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

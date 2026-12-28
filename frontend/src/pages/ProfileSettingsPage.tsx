@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Bell, Lock, Palette, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Bell, Lock, LogOut, Palette, User } from 'lucide-react';
 import { apiClient, extractApiError } from '../services/apiClient';
 import { useAuth } from '../hooks/useAuth';
 import { ThemePreference, useTheme } from '../hooks/useTheme';
@@ -7,7 +8,8 @@ import { NotificationItem } from '../types';
 import { AlertBanner, PageHeader } from '../components/ui';
 
 export const ProfileSettingsPage: React.FC = () => {
-  const { profile, refreshProfile } = useAuth();
+  const { profile, refreshProfile, logout } = useAuth();
+  const navigate = useNavigate();
   const { preference, setPreference } = useTheme();
   const [fullName, setFullName] = useState(profile?.full_name || '');
   const [language, setLanguage] = useState(profile?.preferred_language || 'English');
@@ -118,7 +120,7 @@ export const ProfileSettingsPage: React.FC = () => {
             <p className="text-xs text-[#626575] dark:text-[#A8B4CA]">
               Choose Soft Colorful Bento (Light), Midnight Glass Bento (Dark), or follow your system preference.
             </p>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {(
                 [
                   { value: 'system', label: 'System' },
@@ -132,8 +134,8 @@ export const ProfileSettingsPage: React.FC = () => {
                   onClick={() => setPreference(opt.value)}
                   className={`px-3 py-2.5 rounded-xl border text-xs font-semibold transition ${
                     preference === opt.value
-                      ? 'border-[#6554D9] bg-[#EAE4FF] text-[#4C3BBF] dark:border-[#A78BFA] dark:bg-violet-500/20 dark:text-[#F1F5FF]'
-                      : 'border-slate-200 hover:bg-slate-50 dark:border-[rgba(180,195,230,0.16)] dark:hover:bg-[#1D2940]'
+                      ? 'border-[#6554D9] bg-[#EAE4FF] text-[#4C3BBF] dark:border-[#A78BFA] dark:bg-violet-500/20 dark:text-[#FAFAFA]'
+                      : 'border-slate-200 hover:bg-slate-50 dark:border-white/10 dark:hover:bg-[#18181D]'
                   }`}
                 >
                   {opt.label}
@@ -152,6 +154,27 @@ export const ProfileSettingsPage: React.FC = () => {
             </div>
             <button type="submit" className="btn-secondary">Update Password</button>
           </form>
+
+          <div className="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 className="font-semibold text-slate-900 flex items-center gap-2">
+                <LogOut className="h-4 w-4 text-rose-500" /> Session
+              </h2>
+              <p className="text-xs text-[#626575] dark:text-[#A8B4CA] mt-1">
+                Sign out of your account on this device.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                logout();
+                navigate('/login');
+              }}
+              className="btn-danger"
+            >
+              <LogOut className="h-4 w-4" /> Sign Out
+            </button>
+          </div>
         </div>
 
         <div className="card p-5 h-fit">

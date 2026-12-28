@@ -47,7 +47,7 @@ const features = [
 
 export const LandingPage: React.FC = () => (
   <div className="min-h-screen">
-    <header className="border-b border-slate-200/80 dark:border-[rgba(180,195,230,0.14)] sticky top-0 bg-white/85 dark:bg-[#0B1020]/85 backdrop-blur-md z-20">
+    <header className="border-b border-slate-200/80 dark:border-white/10 sticky top-0 bg-white/85 dark:bg-[#09090B]/80 backdrop-blur-xl z-20">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-[#6554D9] dark:bg-[#7C5CFA] text-white flex items-center justify-center shadow-sm shrink-0">
@@ -117,11 +117,11 @@ export const LandingPage: React.FC = () => (
                 <span className="h-2 w-2 rounded-full bg-emerald-500 dark:bg-cyan-400 animate-pulse" /> Dynamic
               </span>
             </div>
-            <div className="p-3.5 rounded-xl bg-white/85 dark:bg-[#151D30]/90 border border-slate-200/70 dark:border-[rgba(180,195,230,0.16)] flex items-center gap-2.5 text-xs text-[#626575] dark:text-[#A8B4CA] mb-4">
+            <div className="p-3.5 rounded-xl bg-white/85 dark:bg-[#121216]/80 border border-slate-200/70 dark:border-white/10 flex items-center gap-2.5 text-xs text-[#626575] dark:text-zinc-400 mb-4">
               <Search className="h-4 w-4 text-[#6554D9] dark:text-[#A78BFA] shrink-0" />
               <span>Search any subject, certification, or exam...</span>
             </div>
-            <div className="p-4 rounded-xl bg-white/85 dark:bg-[#151D30]/90 border border-slate-200/70 dark:border-[rgba(180,195,230,0.16)] flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-white/85 dark:bg-[#121216]/80 border border-slate-200/70 dark:border-white/10 flex items-center justify-between">
               <div>
                 <p className="font-semibold text-sm">AI Curriculum &amp; RAG Check</p>
                 <p className="text-xs text-[#626575] dark:text-[#A8B4CA] mt-0.5">Categorizes textbook vs. practice track</p>
@@ -171,7 +171,7 @@ export const LandingPage: React.FC = () => (
       </div>
     </section>
 
-    <footer className="border-t border-slate-200/80 dark:border-[rgba(180,195,230,0.14)] bg-white/60 dark:bg-[#151D30]/60 py-8 text-center text-xs text-[#626575] dark:text-[#A8B4CA]">
+    <footer className="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-[#09090B]/70 backdrop-blur-md py-8 text-center text-xs text-[#626575] dark:text-zinc-400">
       Adaptive Learning and Intelligent Education Platform • Universal Course Engine • Built with FastAPI, React, Gemini &amp; pgvector
     </footer>
   </div>

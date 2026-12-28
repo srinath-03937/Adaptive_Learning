@@ -22,7 +22,7 @@ export const tokenStorage = {
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 30000,
+  timeout: 120000,
 });
 
 apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -87,6 +87,9 @@ apiClient.interceptors.response.use(
 
 export function extractApiError(err: unknown, fallback = 'Something went wrong.'): string {
   if (axios.isAxiosError(err)) {
+    if (err.code === 'ECONNABORTED') {
+      return 'Request timed out — the server may still be waking up from sleep. Please wait a moment and try again.';
+    }
     const data = err.response?.data as { message?: string; detail?: string } | undefined;
     return data?.message || data?.detail || err.message || fallback;
   }

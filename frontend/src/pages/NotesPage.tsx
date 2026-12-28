@@ -152,11 +152,11 @@ export const NotesPage: React.FC = () => {
       />
       {error && <div className="mb-4"><AlertBanner type="error" message={error} /></div>}
 
-      <div className="mb-5 flex gap-2">
-        <div className="relative flex-1 max-w-md">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+      <div className="mb-5 flex flex-col sm:flex-row gap-2">
+        <div className="relative flex-1 sm:max-w-md">
+          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
-            className="input-field pl-9"
+            className="input-field pl-10"
             placeholder="Search saved notes..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -200,7 +200,7 @@ export const NotesPage: React.FC = () => {
           </div>
 
           {selected && (
-            <div className="lg:col-span-3 card p-6 space-y-5">
+            <div className="lg:col-span-3 card p-4 sm:p-6 space-y-5 min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                 <div>
                   <h2 className="text-lg font-bold text-slate-900">{selected.title}</h2>
@@ -251,7 +251,7 @@ export const NotesPage: React.FC = () => {
                 </div>
               ) : (
                 <>
-                  <div className="flex flex-wrap gap-1.5 border-b border-slate-200 pb-3">
+                  <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-white/10 pb-3">
                     {TABS.map((t) => (
                       <button
                         key={t.id}
@@ -259,7 +259,7 @@ export const NotesPage: React.FC = () => {
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                           activeTab === t.id
                             ? 'bg-brand-600 text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-[#18181D] dark:text-zinc-300 dark:border dark:border-white/10 dark:hover:bg-[#222229]'
                         }`}
                       >
                         {t.label}

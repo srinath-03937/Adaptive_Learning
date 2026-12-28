@@ -71,7 +71,7 @@ export const DashboardPage: React.FC = () => {
             <p className="text-sm sm:text-base font-semibold">{data.recommended_next_action}</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
           <Link to="/assessments" className="btn-secondary text-xs py-2">Take Quiz</Link>
           <Link to="/rag" className="btn-primary text-xs py-2">Open Exam Prep (RAG)</Link>
         </div>
