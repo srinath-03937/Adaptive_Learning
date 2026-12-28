@@ -6,7 +6,7 @@ import {
   Brain,
   CheckCircle2,
   FileText,
-  GraduationCap,
+  BrainCircuit,
   Map,
   Search,
   Sparkles,
@@ -51,7 +51,7 @@ export const LandingPage: React.FC = () => (
       <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-[#6554D9] dark:bg-[#7C5CFA] text-white flex items-center justify-center shadow-sm shrink-0">
-            <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
+            <BrainCircuit className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
           <div className="min-w-0">
             <span className="font-display font-bold text-sm sm:text-base tracking-tight">AdaptLearn</span>

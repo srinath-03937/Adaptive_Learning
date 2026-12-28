@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, GraduationCap } from 'lucide-react';
+import { BrainCircuit, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { extractApiError } from '../services/apiClient';
 import { AlertBanner } from '../components/ui';
@@ -47,7 +47,7 @@ export const RegisterPage: React.FC = () => {
         <div className="hidden md:flex flex-col justify-between bg-slate-900 text-white p-8">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-brand-600 flex items-center justify-center">
-              <GraduationCap className="h-5 w-5" />
+              <BrainCircuit className="h-5 w-5" />
             </div>
             <span className="font-display font-bold text-lg">AdaptLearn</span>
           </div>

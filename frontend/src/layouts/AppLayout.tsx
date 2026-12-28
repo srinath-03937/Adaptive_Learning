@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Brain,
+  BrainCircuit,
   ClipboardCheck,
   FileText,
-  GraduationCap,
   LayoutDashboard,
   Map,
   Menu,
@@ -88,6 +88,22 @@ export const AppLayout: React.FC = () => {
   const { user } = useAuth();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setAccountOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+        setAccountOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const activeGroup = navGroups.find((g) =>
     g.matches.some((m) => location.pathname === m || location.pathname.startsWith(`${m}/`))
@@ -110,15 +126,12 @@ export const AppLayout: React.FC = () => {
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-[rgba(180,195,230,0.12)]">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200/80 dark:border-white/10">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-[#6554D9] dark:bg-[#7C5CFA] text-white flex items-center justify-center shadow-sm">
-              <GraduationCap className="h-5 w-5" />
+              <BrainCircuit className="h-5 w-5" />
             </div>
-            <div className="leading-tight">
-              <span className="font-display font-bold text-sm block tracking-tight">AdaptLearn</span>
-              <span className="text-[11px] text-[#626575] dark:text-[#A8B4CA]">Bento Workspace</span>
-            </div>
+            <span className="font-display font-bold text-base tracking-tight">AdaptLearn</span>
           </div>
           <div className="flex items-center gap-1">
             <button
@@ -187,23 +200,37 @@ export const AppLayout: React.FC = () => {
             <span className="lg:hidden font-display font-bold text-sm truncate">AdaptLearn</span>
           </div>
 
-          <Link
-            to="/profile"
-            className="flex items-center gap-2.5 min-w-0 px-2.5 py-1.5 rounded-2xl hover:bg-[#F2F0EC] dark:hover:bg-[#18181D] transition"
-            title="Profile & Settings"
-          >
-            <div className="h-8 w-8 rounded-xl bg-[#EAE4FF] text-[#6554D9] dark:bg-violet-500/20 dark:text-violet-200 flex items-center justify-center text-xs font-bold shrink-0">
+          <div className="relative" ref={accountRef}>
+            <button
+              type="button"
+              onClick={() => setAccountOpen((prev) => !prev)}
+              className="h-9 w-9 rounded-full bg-[#EAE4FF] text-[#6554D9] dark:bg-violet-500/20 dark:text-violet-200 border border-[#6554D9]/20 dark:border-violet-400/30 flex items-center justify-center text-xs font-bold hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-[#6554D9]/40 transition"
+              aria-label="Account details"
+              aria-expanded={accountOpen}
+            >
               {getInitials(user?.full_name)}
-            </div>
-            <div className="min-w-0 text-left">
-              <p className="text-xs font-semibold truncate max-w-[130px] sm:max-w-[220px]">
-                {user?.full_name || 'Learner'}
-              </p>
-              <p className="text-[11px] text-[#626575] dark:text-zinc-400 truncate max-w-[130px] sm:max-w-[220px]">
-                {user?.email || ''}
-              </p>
-            </div>
-          </Link>
+            </button>
+
+            {accountOpen && (
+              <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#141418] shadow-elevated p-3.5 z-30">
+                <p className="text-xs font-semibold text-[#20212B] dark:text-[#FAFAFA] truncate">
+                  {user?.full_name || 'Learner'}
+                </p>
+                <p className="text-xs text-[#626575] dark:text-zinc-400 truncate mt-0.5">
+                  {user?.email || 'No email'}
+                </p>
+                <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-white/10">
+                  <Link
+                    to="/profile"
+                    onClick={() => setAccountOpen(false)}
+                    className="flex items-center gap-2 text-xs font-semibold text-[#6554D9] dark:text-[#A78BFA] hover:underline"
+                  >
+                    <Settings className="h-3.5 w-3.5" /> Manage Profile &amp; Settings
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </header>
 
         {/* Contextual Sub-Navigation Bar */}
